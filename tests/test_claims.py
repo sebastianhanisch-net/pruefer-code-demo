@@ -121,6 +121,8 @@ def test_zufallsanhaengen_n5_und_n50():
     assert (a.erreichbar, a.baeume) == (24, 125) and str(a.p_stern_anhaengen) == "1/12" and str(a.p_stern_gleich) == "1/25"
     zb = ev.analyse_zufallsbaum("Zufallsanhängen", 50, 400, C.DEFAULT_SEED)
     assert all(abs(z) > 30 for *_, z in zb.kennzahlen)
+    z_nach_name = {name: z for name, _, _, _, z in zb.kennzahlen}
+    assert round(abs(z_nach_name["Grad von Knoten 1"])) == 30 and abs(z_nach_name["Höhe"]) > 100      # „rund 30“ beim Grad, „über 100“ bei der Höhe (README, Zufalls-Seed der Voreinstellung)
     assert "24 von 125 Bäumen; ein Stern kommt mit Wahrscheinlichkeit 1/12 vor statt 1/25" in README
     assert "um rund 30 (Grad von Knoten 1) bis über 100 Standardfehler (Höhe) ab" in README
 

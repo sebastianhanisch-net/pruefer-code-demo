@@ -87,9 +87,20 @@ der unter allen Bäumen auf dem vollständigen Graphen gleichverteilt ist. Gezä
 Anwendungsbeispiel: n erfundene Standorte sollen mit n−1 Leitungen so verbunden werden, dass jeder jeden erreicht. Wie viele solche Netze gibt es, wie zieht man eines gleichverteilt zufällig,
 und was kostet das Würfeln? Alle Daten sind erfunden, die Demo gibt keine Beratung.
 
-Weiter unten: fünf weitere Abschnitte mit Messungen (**🔬 Experiment 2 bis 6**), **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
+Eine Kurzfassung ohne Formeln öffnet „💬 In einfachen Worten“. Weiter unten: fünf weitere Abschnitte mit Messungen (**🔬 Experiment 2 bis 6**), **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/pruefer-code-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Netz aus Leitungen, das alle Orte verbindet und keinen Ring enthält, heißt **Baum**. Der **Prüfer-Code** schreibt so ein Netz als kurze Zahlenfolge auf: Man streicht immer wieder den Ort mit der kleinsten Nummer, der nur an einer Leitung hängt, und notiert, woran er hing. Aus der Zahlenfolge lässt sich das Netz eindeutig zurückgewinnen. Das ist der Satz von Prüfer: Wenn jede Verbindung erlaubt ist, gehört zu jedem Netz genau eine Folge und zu jeder Folge genau ein Netz. Das nutzt die Demo zum Zählen und zum Würfeln: Wird die Folge zufällig gewürfelt, ist jedes Netz gleich wahrscheinlich. Verglichen wird, wie viele Zufallszahlen das Würfeln kostet, auch gegen Verfahren, die zufällig durch das Netz wandern, und gegen ein scheinbar faires Verfahren, das nicht gleichverteilt ist. Gezählt werden Zufallszahlen und Zugriffe, keine Zeit.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/pruefer-code-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 
 with st.expander("So funktioniert der Prüfer-Code", expanded=True):
     st.markdown(
@@ -123,7 +134,7 @@ with st.sidebar:
     st.markdown("**4 · Zufallsanhängen**")
     n_anh = st.slider("Knoten n", *bounds("n_anh_slider"), key="n_anh_slider", help="Aufzählung aller Bäume und aller Elternvektoren.")
     st.markdown("**5 · Höhe**")
-    n_hoehe = st.slider("Knoten n", *bounds("n_hoehe_slider"), key="n_hoehe_slider", help="Exakte mittlere Höhe und eine Stichprobe von 200 Bäumen.")
+    n_hoehe = st.slider("Knoten n", *bounds("n_hoehe_slider"), key="n_hoehe_slider", help="Exakte mittlere Höhe und eine live gezogene Stichprobe von 200 Bäumen; die eingefrorene Tabelle darunter hat eigene, größere Stichproben je Zeile.")
     st.markdown("**6 · Kosten**")
     n_kosten = st.slider("Knoten n", *bounds("n_kosten_slider"), key="n_kosten_slider", help="Zufallszahlen je Baum für Prüfer, Wilson, Aldous-Broder und Zugriffe der Dekoder.")
 
@@ -299,6 +310,27 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/pruefer-code-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein Baum $T$ auf den beschrifteten Knoten $1,\dots,n$, gesucht sind sein Code und die Umkehrung. Unten stehen die Symbole der Formeln.
+
+| Symbol | Bedeutung |
+|---|---|
+| $T_i$ | Baum nach $i-1$ Entfernungsschritten ($T_1 = T$) |
+| $\ell_i$ | das kleinste Blatt von $T_i$ |
+| $c_i$ | der einzige Nachbar von $\ell_i$ in $T_i$ (der $i$-te Eintrag des Codes) |
+| $d_v$ | Grad von Knoten $v$ in $T$ |
+| $k$, $S(m,j)$ | Zahl der Blätter; Stirling-Zahl zweiter Art |
+| $\mathrm{Bin}(m, p)$ | Binomialverteilung mit $m$ Versuchen und Erfolgswahrscheinlichkeit $p$ |
+| $R_h(x)$, $H$ | erzeugende Funktion der Wurzelbäume mit Höhe höchstens $h$; Höhe des Baums ab Knoten 1 (in Kanten) |
+| $K_n$, $H_m$ | vollständiger Graph auf $n$ Knoten; harmonische Zahl $H_m = 1 + \tfrac12 + \dots + \tfrac1m$ |
+| $N$, $N_T$ | Zahl der Ziehungen, Häufigkeit des Baums $T$ unter den Ziehungen |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/pruefer-code-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:** $n \ge 2$ Knoten $1,\dots,n$ und ein Baum $T$ (zusammenhängend, $n-1$ Kanten, kreisfrei). **Gesucht:** der Code $c(T) = (c_1,\dots,c_{n-2})$ mit $c_i \in \{1,\dots,n\}$ und die Umkehrung.

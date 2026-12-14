@@ -16,7 +16,7 @@ Was die Aussage **nicht** sagt: nichts über Netze, in denen Kanten fehlen (dort
 
 * **Baum:** zusammenhängend, n−1 Kanten, kreisfrei, Knoten 1..n **beschriftet** (zwei Bäume sind verschieden, wenn ihre Kantenmengen verschieden sind). Zählweise überall beschriftet; „Formen“ (Bäume bis auf Umbenennung) werden nur im Abschnitt zu Automorphismen gezählt.
 * **Prüfer-Code:** n−2 mal das kleinste Blatt entfernen und seinen Nachbarn aufschreiben (Code der Länge n−2 über 1..n); Umkehrung: Schritt i verbindet den kleinsten Knoten, der weder entfernt wurde noch im Rest des Codes steht, mit dem i-ten Eintrag. Der Grad eines Knotens ist 1 plus seine Häufigkeit im Code. Daraus: n^(n−2) Bäume, (n−2)!/∏(dᵢ−1)! Bäume zu einem Gradvektor, C(2n−3, n−1) Gradvektoren, Blattzahl-Verteilung über Stirling-Zahlen, Grad eines festen Knotens 1 + Binomial(n−2, 1/n).
-* **Vier Dekoder** (alle liefern denselben Baum, Test): nach der Definition (Mengen), „naiv“ (kleinstes Blatt jedes Mal von vorn gesucht, Einheit Zugriffe auf das Gradfeld), mit Zeiger (bekanntes Zeigerverfahren, hier selbst umgesetzt; Quelle nur als Zusammenfassung gelesen; gleiche Einheit wie naiv) und mit Heap (Einheit Vergleiche, nicht gegen die Zugriffe aufrechenbar).
+* **Vier Dekoder** (alle liefern denselben Baum, Test): nach der Definition (Mengen), „naiv“ (kleinstes Blatt jedes Mal von vorn gesucht, Einheit Zugriffe auf das Gradfeld), mit Zeiger (bekanntes Zeigerverfahren, hier selbst umgesetzt; Quelle (Paulden und Smith 2007) nur als Suchtreffer gelesen; gleiche Einheit wie naiv) und mit Heap (Einheit Vergleiche, nicht gegen die Zugriffe aufrechenbar).
 * **Sampler auf K_n:** Prüfer (n−2 Zufallszahlen), Aldous–Broder (Irrfahrt bis alle Knoten besucht sind, Start Knoten 1), Wilson (schleifenlöschende Irrfahrten, feste Wurzel 1) und als Falle **Zufallsanhängen** (Knoten i hängt sich an einen gleichverteilt gewählten früheren Knoten; nicht gleichverteilt). Zähleinheit der Kosten: ein Aufruf des Zufallsgenerators.
 * Die Formeln stehen vollständig im 📐-Expander der App.
 
@@ -26,7 +26,7 @@ Zufall: ein exakt festgelegter SplitMix64 (`prc_rng.py`, Kopie der Vorlage, per 
 
 ## Befunde (gemessen, keine Behauptungen)
 
-Jede Zahl steht in `tests/test_claims.py` nachgerechnet. Zähleinheit je Befund in der Zeile.
+Die Zahlen sind gemessen oder exakt gerechnet; `tests/test_claims.py` rechnet die meisten davon nach (Aufzählung, eingefrorene Tabellen, Zählformeln) und prüft, dass sie wörtlich hier stehen. Nicht jeder Satz ist so belegt: Aussagen wie „kein Beweis für alle n“ oder die Einordnung von 2 Läufen unter 0,05 sind Einordnung, keine geprüfte Zahl. Zähleinheit je Befund in der Zeile.
 
 | Frage | Befund (Voraussetzung) |
 |---|---|
@@ -36,7 +36,7 @@ Jede Zahl steht in `tests/test_claims.py` nachgerechnet. Zähleinheit je Befund 
 | Wie teuer ist der Dekoder? | Zeiger: genau 6n−9 Zugriffe in allen geprüften Fällen (alle Codes bis n = 8, Zufallscodes (30 je n bis 1000, 15 bei 3000, 10 bei 10.000), Stern- und Pfad-Code bis n = 10.000); kein Beweis für alle n. Naiv beim Stern-Code n²/2 + 5,5n − 9, bei Zufallscodes 0,501·n² bei n = 10.000. |
 | Was kostet das Würfeln? | Zufallszahlen je Baum, Mittel über 1.000 bis 20.000 Bäume je Zeile: Prüfer n−2, Wilson rund das Doppelte (gemessen 1,97- bis 2,04-fach, Formel 2,00- bis 2,04-fach; die 1,97 ist Stichprobenrauschen), Aldous–Broder bei n = 8 3,0-fach, bei n = 1000 7,5-fach, mit n wachsend; alle 15 Mittel weichen um weniger als 3 Standardfehler von den Formeln ab. |
 | Sind die Sampler gleichverteilt? | Chi-Quadrat-Test bei n = 5 (125 Bäume, 125.000 Ziehungen), 20 vorab festgelegte Zufalls-Seeds je Verfahren: Läufe mit p < 0,05: Prüfer 0, Wilson 0, Aldous–Broder 2 (kleinstes p = 0,009), Zufallsanhängen 20 (alle p < 0,001). Bei einem richtigen Sampler sind im Mittel 1 von 20 Läufen unter 0,05; zwei bei Aldous–Broder sind kein Beleg gegen das Verfahren (das Verfahren ist gleichverteilt, Satz). |
-| Zufallsanhängen | Erreicht bei n = 5 nur 24 von 125 Bäumen; ein Stern kommt mit Wahrscheinlichkeit 1/12 vor statt 1/25. Bei n = 50, 400 Bäumen: Höhe, Blattzahl und Grad von Knoten 1 weichen um rund 30 (Grad von Knoten 1) bis über 100 Standardfehler (Höhe) ab; die 30 beim Grad hängt am Zufalls-Seed. |
+| Zufallsanhängen | Erreicht bei n = 5 nur 24 von 125 Bäumen; ein Stern kommt mit Wahrscheinlichkeit 1/12 vor statt 1/25. Bei n = 50, 400 Bäumen (Zufalls-Seed der Voreinstellung): Höhe, Blattzahl und Grad von Knoten 1 weichen um rund 30 (Grad von Knoten 1) bis über 100 Standardfehler (Höhe) ab, jeweils als Abstand des Stichprobenmittels vom exakten Erwartungswert in Standardfehlern des Mittels; die 30 beim Grad hängt am Zufalls-Seed. |
 | Wie wächst die Höhe? | Mittlere Höhe in Kanten ab Knoten 1, exakt: n = 8 4,26; n = 100 21,80; n = 1000 75,61; n = 10.000 246,62; Verhältnis zu √(2πn) 0,60; 0,870; 0,954; 0,984. Die Stichproben der Tabelle (1.500 bis 20.000 Bäume je Zeile) weichen alle um weniger als 3 Standardfehler ab. |
 
 ## Befunde und Korrekturen gegenüber dem Plan
@@ -52,7 +52,7 @@ Jede Zahl steht in `tests/test_claims.py` nachgerechnet. Zähleinheit je Befund 
 * „6n−9 Zugriffe für jeden Code“ ist für alle Codes bis n = 8 geprüft und für Zufalls-, Stern- und Pfad-Codes bis n = 10.000; ein Beweis steht nicht in der Demo.
 * Die Formeln für die Zufallszahlen von Wilson und Aldous–Broder sind für n = 3 bis 6 an exakten Zustandsketten geprüft, sonst nur gegen Messungen.
 * Gezählt werden Zufallszahlen und Zugriffe, nie Zeit; auf Streamlit Cloud wurde die Laufzeit nicht gemessen.
-* Literatur nur als Zusammenfassung gelesen (Prüfer 1918; Borchardt 1860; Paulden und Smith 2007; Rényi und Szekeres 1967), nicht die Originale. „Im Portfolio kein Treffer“ ist keine Neuheitsaussage.
+* Literatur nur als Zusammenfassung gelesen (Prüfer 1918; Borchardt 1860; Cayley 1889; Rényi und Szekeres 1967), nicht die Originale; Paulden und Smith 2007 (Dekodieren in linearer Zeit) nur als Suchtreffer. „Im Portfolio kein Treffer“ ist keine Neuheitsaussage.
 
 ## Verifikation
 
