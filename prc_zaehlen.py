@@ -1,14 +1,14 @@
 """Zählen: Formeln für beschriftete Bäume und die exakte mittlere Höhe, ohne einen Baum zu erzeugen.
 
-* Cayley: n^(n-2) beschriftete Bäume (Borchardt 1860, Cayley 1889; hier verwiesen, nicht neu gezählt).
+* Cayley: n^(n-2) beschriftete Bäume (Cayley 1889, genannt nach Paulden und Smith 2007; bis n = 8 gegen die Aufzählung geprüft).
 * Gradvektor (d_1..d_n): (n-2)! / prod (d_i - 1)! Bäume (Folgerung aus dem Prüfer-Code: Knoten i steht (d_i - 1)-mal im Code).
-* Blattzahl: C(n,k) * S(n-2, n-k) * (n-k)! Bäume mit genau k Blättern (S: Stirling-Zahl zweiter Art; Formel Lesestufe K, hier gegen die Aufzählung geprüft).
+* Blattzahl: C(n,k) * S(n-2, n-k) * (n-k)! Bäume mit genau k Blättern (S: Stirling-Zahl zweiter Art; Blätter sind die im Code fehlenden Knoten; gegen die Aufzählung geprüft).
 * Grad eines festen Knotens: 1 + Binomial(n-2, 1/n) (Folgerung aus dem Code).
 * Höhe ab Knoten 1 (Kanten): exakt aus R_h(x) = x * exp(R_(h-1)(x)), R_0 = x, den erzeugenden Funktionen der Wurzelbäume mit Höhe höchstens h (eigene
   Rechnung, gegen die Aufzählung für n = 3 bis 8 geprüft; kein Baum wird erzeugt).
 * p-Wert des Chi-Quadrat-Tests aus der regularisierten unvollständigen Gammafunktion (ohne scipy; Test gegen `scipy.stats.chi2.sf`).
-* Zufallszahlen je Baum auf dem vollständigen Graphen: Prüfer n-2, Aldous-Broder (n-1) * H_(n-1), Wilson 2 (n-1)^2 / n (Formeln exakt für kleine n über die
-  Zustandsketten gelöst, tests/test_oracle_pruefer_code.py; eine Herleitung für alle n ist hier nicht geprüft)."""
+* Zufallszahlen je Baum auf dem vollständigen Graphen: Prüfer n-2, Aldous-Broder (n-1) * H_(n-1), Wilson 2 (n-1)^2 / n (beide Formeln für kleine n über die
+  Zustandsketten exakt gelöst, tests/test_zaehlen.py; die für Aldous-Broder folgt für alle n aus den Wartezeiten auf den nächsten neuen Knoten)."""
 
 import math
 from fractions import Fraction

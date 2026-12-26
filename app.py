@@ -244,7 +244,7 @@ st.markdown("---")
 
 st.subheader("🔬 Experiment 5: Die Höhe wächst langsam")
 st.caption("Voraussetzung: gleichverteilter beschrifteter Baum, Höhe in Kanten ab Knoten 1 (bei gleichverteilten Bäumen wie ab einer zufälligen Wurzel). Exakt aus R_h(x) = x·exp(R_(h−1)(x)); "
-           "die Stichprobe zieht Prüfer-Bäume. √(2πn) ist der Vergleichswert aus der Literatur (Rényi–Szekeres, nur Zusammenfassung gelesen); die Konstante ist hier nicht Teil der Aussage.")
+           "die Stichprobe zieht Prüfer-Bäume. Nach Rényi und Szekeres (1967) wächst die mittlere Höhe für große n wie √(2πn); in den Zeilen der Tabelle liegt der exakte Wert darunter.")
 live = _hoehe(settings.n_hoehe, settings.seed)
 tab_h = EV.tabelle_hoehe()
 st.plotly_chart(V.build_hoehe(T.lade()["kurve"], tab_h), width="stretch", key="hoehe")
@@ -355,11 +355,11 @@ $$\ell_i = \min\{v \notin \{\ell_1,\dots,\ell_{i-1}\} : v \notin \{c_i,\dots,c_{
 
 $$d_v = 1 + |\{i : c_i = v\}| .$$
 
-**Zahl der Bäume** (Cayley; hier verwiesen, nicht neu gezählt) und zu einem Gradvektor:
+**Zahl der Bäume** (Satz von Cayley, hier bis n = 8 gegen die Aufzählung geprüft) und zu einem Gradvektor:
 
 $$\#\{T\} = n^{\,n-2}, \qquad \#\{T : \deg(v) = d_v \ \forall v\} = \frac{(n-2)!}{\prod_{v=1}^{n} (d_v - 1)!} .$$
 
-**Blätter und Grad eines festen Knotens** (aus dem Code; Blattformel Lesestufe K, hier gegen die Aufzählung geprüft; $S$ ist die Stirling-Zahl zweiter Art):
+**Blätter und Grad eines festen Knotens** (aus dem Code: Blätter sind die Knoten, die darin fehlen; hier gegen die Aufzählung geprüft; $S$ ist die Stirling-Zahl zweiter Art):
 
 $$\#\{T : k \text{ Blätter}\} = \binom{n}{k}\, S(n-2,\, n-k)\,(n-k)!, \qquad d_v - 1 \sim \mathrm{Bin}\!\left(n-2,\ \tfrac1n\right) .$$
 
@@ -375,10 +375,11 @@ $$n - 2, \qquad \frac{2(n-1)^2}{n} \ \text{(Wilson)}, \qquad (n-1)\,H_{n-1} \ \t
 
 $$\chi^2 = \sum_{T} \frac{\bigl(N_T - N/n^{\,n-2}\bigr)^2}{N/n^{\,n-2}} \quad \text{mit } n^{\,n-2}-1 \text{ Freiheitsgraden.}$$
 
-Alle Größen gelten für **beschriftete** Bäume. Die Formeln für die Zufallszahlen von Wilson und Aldous-Broder sind für kleine n über die Zustandsketten exakt gelöst (Test), eine Herleitung für alle n ist hier nicht geprüft.
+Alle Größen gelten für **beschriftete** Bäume. Die Formel für Aldous-Broder gilt für alle n: Sind j Knoten besucht, ist der nächste Schritt mit Wahrscheinlichkeit (n−j)/(n−1) neu, und die Wartezeiten summieren sich zu (n−1)·H(n−1).
+Die Formel für Wilson ist für n = 3 bis 6 über die Zustandsketten exakt gelöst (Test), darüber nur gegen Messungen gehalten.
 
-**Literatur** (aus der Literatur, nur Zusammenfassungen gelesen, nicht die Originale): Borchardt (1860) und Cayley (1889) zu $n^{n-2}$; Prüfer (1918) zum Code; Paulden und Smith (2007, Electronic Journal of Combinatorics 14, R55) zum Dekodieren in linearer Zeit
-(Lesestufe Suchtreffer); Rényi und Szekeres (1967) zur Höhe. Die Messungen, die Zählweise der Zugriffe und der Zeiger-Decoder dieser Demo sind eigene Umsetzungen.
+**Literatur:** Paulden und Smith (2007, Electronic Journal of Combinatorics 14, R55) zum Code und zum Dekodieren in linearer Zeit (der dort untersuchte Algorithmus D nach Cho u. a. liest den Code von rechts nach links); sie nennen Cayley (1889) zu $n^{n-2}$ und Prüfer (1918) zum Code. Rényi und Szekeres (1967) zur Höhe.
+Die Messungen, die Zählweise der Zugriffe und der Zeiger-Decoder dieser Demo sind eigene Umsetzungen.
         """
     )
 

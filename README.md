@@ -16,7 +16,7 @@ Was die Aussage **nicht** sagt: nichts über Netze, in denen Kanten fehlen (dort
 
 * **Baum:** zusammenhängend, n−1 Kanten, kreisfrei, Knoten 1..n **beschriftet** (zwei Bäume sind verschieden, wenn ihre Kantenmengen verschieden sind). Zählweise überall beschriftet; „Formen“ (Bäume bis auf Umbenennung) werden nur im Abschnitt zu Automorphismen gezählt.
 * **Prüfer-Code:** n−2 mal das kleinste Blatt entfernen und seinen Nachbarn aufschreiben (Code der Länge n−2 über 1..n); Umkehrung: Schritt i verbindet den kleinsten Knoten, der weder entfernt wurde noch im Rest des Codes steht, mit dem i-ten Eintrag. Der Grad eines Knotens ist 1 plus seine Häufigkeit im Code. Daraus: n^(n−2) Bäume, (n−2)!/∏(dᵢ−1)! Bäume zu einem Gradvektor, C(2n−3, n−1) Gradvektoren, Blattzahl-Verteilung über Stirling-Zahlen, Grad eines festen Knotens 1 + Binomial(n−2, 1/n).
-* **Vier Dekoder** (alle liefern denselben Baum, Test): nach der Definition (Mengen), „naiv“ (kleinstes Blatt jedes Mal von vorn gesucht, Einheit Zugriffe auf das Gradfeld), mit Zeiger (bekanntes Zeigerverfahren, hier selbst umgesetzt; Quelle (Paulden und Smith 2007) nur als Suchtreffer gelesen; gleiche Einheit wie naiv) und mit Heap (Einheit Vergleiche, nicht gegen die Zugriffe aufrechenbar).
+* **Vier Dekoder** (alle liefern denselben Baum, Test): nach der Definition (Mengen), „naiv“ (kleinstes Blatt jedes Mal von vorn gesucht, Einheit Zugriffe auf das Gradfeld), mit Zeiger (eigene Umsetzung mit einem Zeiger, der nur aufwärts läuft; dass sich in linearer Zeit dekodieren lässt, ist bekannt, siehe Paulden und Smith 2007; gleiche Einheit wie naiv) und mit Heap (Einheit Vergleiche, nicht gegen die Zugriffe aufrechenbar).
 * **Sampler auf K_n:** Prüfer (n−2 Zufallszahlen), Aldous–Broder (Irrfahrt bis alle Knoten besucht sind, Start Knoten 1), Wilson (schleifenlöschende Irrfahrten, feste Wurzel 1) und als Falle **Zufallsanhängen** (Knoten i hängt sich an einen gleichverteilt gewählten früheren Knoten; nicht gleichverteilt). Zähleinheit der Kosten: ein Aufruf des Zufallsgenerators.
 * Die Formeln stehen vollständig im 📐-Expander der App.
 
@@ -50,13 +50,13 @@ Die Zahlen sind gemessen oder exakt gerechnet; `tests/test_claims.py` rechnet di
 * Gleichverteilt über **beschriftete** Bäume; bei Bäumen mit Symmetrien gehören weniger Codes zu einer Form (Stern bei n = 5: 5 Codes, jede der beiden anderen Formen 60).
 * Der Prüfer-Würfel zieht Bäume auf dem **vollständigen** Graphen. Wo Kanten fehlen, ist er nicht anwendbar.
 * „6n−9 Zugriffe für jeden Code“ ist für alle Codes bis n = 8 geprüft und für Zufalls-, Stern- und Pfad-Codes bis n = 10.000; ein Beweis steht nicht in der Demo.
-* Die Formeln für die Zufallszahlen von Wilson und Aldous–Broder sind für n = 3 bis 6 an exakten Zustandsketten geprüft, sonst nur gegen Messungen.
+* Die Formeln für die Zufallszahlen von Wilson und Aldous–Broder sind für n = 3 bis 6 an exakten Zustandsketten geprüft. Die für Aldous–Broder folgt darüber hinaus für alle n aus den Wartezeiten auf den nächsten neuen Knoten; die für Wilson ist darüber nur gegen Messungen gehalten.
 * Gezählt werden Zufallszahlen und Zugriffe, nie Zeit; auf Streamlit Cloud wurde die Laufzeit nicht gemessen.
-* Literatur nur als Zusammenfassung gelesen (Prüfer 1918; Borchardt 1860; Cayley 1889; Rényi und Szekeres 1967), nicht die Originale; Paulden und Smith 2007 (Dekodieren in linearer Zeit) nur als Suchtreffer. „Im Portfolio kein Treffer“ ist keine Neuheitsaussage.
+* Literatur: Paulden und Smith 2007 (Electronic Journal of Combinatorics 14, R55) nennen Cayley 1889 für n^(n−2) und Prüfer 1918 für den Code und untersuchen ein Dekodierverfahren nach Cho u. a., das den Code von rechts nach links liest; Rényi und Szekeres 1967 (On the height of trees) zeigen, dass die mittlere Höhe wie √(2πn) wächst. „Im Portfolio kein Treffer“ ist keine Neuheitsaussage.
 
 ## Verifikation
 
-Die Suite hat **177 Tests**.
+Die Suite hat **178 Tests**.
 
 - **Kern:** Handbeispiel H1 von Hand gerechnet (`tests/conftest.py`), alle vier Dekoder gleich für alle Codes bis n = 7, Hin und zurück, Zugriffszählung, Randfälle (n = 1, 2, 3, ungültige Codes), absichtlich falsche Decoder werden gefunden.
 - **Orakel:** `tests/test_oracle_pruefer_code.py`: eigener Kodierer und Dekoder im Test, networkx (`from_prufer_sequence`, `to_prufer_sequence`, `nonisomorphic_trees`, Isomorphie-Zählung; importorskip), Aufzählung mit Union-Find.

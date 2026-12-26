@@ -165,6 +165,28 @@ def test_wilson_formel_gegen_exakte_zustandskette():
     assert Z.zufallszahlen_pruefer(40) == 38 and Z.zufallszahlen_pruefer(2) == 0
 
 
+def test_wilson_formel_gegen_kette_aus_baum_und_pfad_bis_n_6():
+    """Zweite Kette mit kleinerem Zustand (Knoten im Baum, schleifengelöschter Pfad); deckt n = 3 bis 6 ab, die README und Erklärseite nennen. Knoten 0 ist die Wurzel."""
+    for n in (3, 4, 5, 6):
+        def schritt(s, n=n):
+            baum, pfad = s
+            if pfad is None:
+                return None
+            out = []
+            for w in range(n):
+                if w == pfad[-1]:
+                    continue
+                if w in baum:
+                    neu = baum | set(pfad)
+                    naechster = next(((v,) for v in range(1, n) if v not in neu), None)
+                    out.append(((neu, naechster), 1.0 / (n - 1)))
+                else:
+                    out.append(((baum, pfad[: pfad.index(w) + 1] if w in pfad else pfad + (w,)), 1.0 / (n - 1)))
+            return out
+
+        assert _erwartung_kette((frozenset([0]), (1,)), schritt) == pytest.approx(Z.zufallszahlen_wilson(n), abs=1e-9)
+
+
 def test_zeiger_und_naiv_formeln():
     assert Z.zeiger_zugriffe(6) == 27 and Z.naiv_zugriffe_stern(10_000) == 50_054_991
     assert math.isclose(Z.zufallszahlen_wilson(8), 12.25) and math.isclose(Z.zufallszahlen_aldous_broder(8), 18.15)
